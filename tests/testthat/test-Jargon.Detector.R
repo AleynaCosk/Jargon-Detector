@@ -6,6 +6,14 @@ describe('Given detect.jargon',{
   })
 })
 
+describe("Given jargon.summary", {
+  it("exists", {
+    f <- get0("jargon.summary", mode = "function", inherits = TRUE, ifnotfound = NULL)
+    expect_false(is.null(f))
+  })
+})
+
+
 # Availability
 describe("When detect.jargon is called",{
   it("Then it returns a vector",{
