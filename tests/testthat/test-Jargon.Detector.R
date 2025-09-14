@@ -101,3 +101,41 @@ describe("detect.jargon behavior", {
     expect_equal(detect.jargon("plain words only"), character(0))
   })
 })
+
+describe("jargon.summary behavior", {
+
+  it("computes counts and 50% correctly for 2/4 jargon tokens", {
+    txt <- "MX450 1234 plain word"
+    js  <- jsonlite::fromJSON(jargon.summary(txt))
+    expect_equal(js[["Total Words"]], 4)
+    expect_equal(js[["Jargon Words"]], 2)
+    expect_equal(js[["Jargon Percentage"]], "50%")
+    expect_setequal(js[["Jargon Words Extracted"]], c("MX450", "1234"))
+  })
+
+  it("respects min_numeric_len parameter", {
+    txt <- "1234 12345 plain word"
+    js  <- jsonlite::fromJSON(jargon.summary(txt, min_numeric_len = 5))
+    expect_equal(js[["Total Words"]], 4)
+    expect_equal(js[["Jargon Words"]], 1)
+    expect_equal(js[["Jargon Percentage"]], "25%")
+    expect_setequal(js[["Jargon Words Extracted"]], c("12345"))
+  })
+
+  it("respects min_alnum_digits parameter", {
+    txt <- "A1 D12 plain word"
+    js  <- jsonlite::fromJSON(jargon.summary(txt, min_alnum_digits = 2))
+    expect_equal(js[["Total Words"]], 4)
+    expect_equal(js[["Jargon Words"]], 1)
+    expect_equal(js[["Jargon Percentage"]], "25%")
+    expect_setequal(js[["Jargon Words Extracted"]], c("D12"))
+  })
+
+  it("handles empty / no-jargon input", {
+    js <- jsonlite::fromJSON(jargon.summary("plain words only"))
+    expect_equal(js[["Total Words"]], 3)
+    expect_equal(js[["Jargon Words"]], 0)
+    expect_equal(js[["Jargon Percentage"]], "0%")
+    expect_equal(length(js[["Jargon Words Extracted"]]), 0)
+  })
+})
