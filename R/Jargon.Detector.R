@@ -9,6 +9,11 @@ detect.jargon <- \(text, min_numeric_len = 4, min_alnum_digits = 1) {
     unlist()
 }
 
-jargon.summary <- \(){
-  
+jargon.summary <- \(text, min_numeric_len = 4, min_alnum_digits = 1, digits = 2) {
+  jsonlite::toJSON(list(
+    `Total Words`             = 0L,
+    `Jargon Words`            = 0L,
+    `Jargon Percentage`       = "0%",
+    `Jargon Words Extracted`  = character(0)
+  ), auto_unbox = TRUE, pretty = TRUE)
 }
