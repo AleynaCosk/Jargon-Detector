@@ -31,3 +31,35 @@ describe("When detect.jargon is called",{
     result |> is.character() |> expect_equal(TRUE)
   })
 })
+
+# Functionality
+describe("detect.jargon behavior", {
+  it("detects alphanumeric codes with letters+digits", {
+    x <- "IntelliVue MX450 patient monitor"
+    expect_equal(detect.jargon(x), c("MX450"))
+  })
+
+  it("detects pure numerics with default min length (>=4)", {
+    x <- "IDs 12 123 1234 12345"
+    expect_equal(detect.jargon(x), c("1234", "12345"))
+  })
+
+  it("respects min_numeric_len parameter", {
+    x <- "12 1234 12345"
+    expect_equal(detect.jargon(x, min_numeric_len = 5), c("12345"))
+  })
+
+  it("requires at least N digits in alphanumeric tokens", {
+    x <- "A1 BC2 D3E F12 G1H2"
+    expect_equal(detect.jargon(x, min_alnum_digits = 2), c("F12", "G1H2"))
+  })
+
+  it("does NOT match tokens containing dashes or underscores", {
+    x <- "AB-123 AB_123 MX450 1234"
+    expect_equal(detect.jargon(x), c("MX450", "1234"))
+  })
+
+  it("returns empty when there is no jargon", {
+    expect_equal(detect.jargon("plain words only"), character(0))
+  })
+})
