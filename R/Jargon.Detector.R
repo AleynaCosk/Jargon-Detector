@@ -1,3 +1,3 @@
-detect.jargon <- \() {
-  
+detect.jargon <- \(text) {
+
 }
