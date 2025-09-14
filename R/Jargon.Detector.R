@@ -8,3 +8,7 @@ detect.jargon <- \(text, min_numeric_len = 4, min_alnum_digits = 1) {
   str_extract_all(text, pattern) |>
     unlist()
 }
+
+jargon.summary <- \(){
+  
+}
