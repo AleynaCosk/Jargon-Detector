@@ -10,10 +10,20 @@ detect.jargon <- \(text, min_numeric_len = 4, min_alnum_digits = 1) {
 }
 
 jargon.summary <- \(text, min_numeric_len = 4, min_alnum_digits = 1, digits = 2) {
-  jsonlite::toJSON(list(
-    `Total Words`             = 0L,
-    `Jargon Words`            = 0L,
-    `Jargon Percentage`       = "0%",
-    `Jargon Words Extracted`  = character(0)
-  ), auto_unbox = TRUE, pretty = TRUE)
+  tokens <- stringr::str_extract_all(text, "\\b[A-Za-z0-9]+\\b")[[1]]
+  total_words <- length(tokens)
+  
+  jargon_tokens <- detect.jargon(text, min_numeric_len, min_alnum_digits)
+  jargon_count  <- length(jargon_tokens)
+  
+  pct <- if (total_words == 0) 0 else 100 * jargon_count / total_words
+  
+  out <- list(
+    `Total Words`            = total_words,
+    `Jargon Words`           = jargon_count,
+    `Jargon Percentage`         = paste0(round(pct, digits), "%"),
+    `Jargon Words Extracted` = unname(jargon_tokens)
+  )
+  
+  jsonlite::toJSON(out, auto_unbox = TRUE, pretty = TRUE)
 }
