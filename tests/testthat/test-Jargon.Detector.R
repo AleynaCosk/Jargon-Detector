@@ -40,6 +40,36 @@ describe("When detect.jargon is called",{
   })
 })
 
+describe("When out <- jargon.summary(text)", {
+
+  it("has the expected parameters and defaults", {
+    fmls <- formals(jargon.summary)
+    expect_setequal(names(fmls), c("text", "min_numeric_len", "min_alnum_digits", "digits"))
+    expect_equal(eval(fmls$min_numeric_len), 4L)
+    expect_equal(eval(fmls$min_alnum_digits), 1L)
+    expect_equal(eval(fmls$digits), 2L)
+  })
+
+  it("returns a single-length character string", {
+    out <- jargon.summary("MX450 1234 plain")
+    expect_true(is.character(out))
+    expect_equal(length(out), 1L)
+  })
+
+  it("is valid JSON with required fields", {
+    out <- jargon.summary("anything")
+    js  <- jsonlite::fromJSON(out)
+    expect_setequal(names(js),
+      c("Total Words", "Jargon Words", "Jargon Percentage", "Jargon Words Extracted"))
+    expect_true(is.numeric(js[["Total Words"]]))
+    expect_true(is.numeric(js[["Jargon Words"]]))
+    expect_true(is.character(js[["Jargon Percentage"]]))
+    # Extracted should be a character vector (possibly length 0)
+    expect_true(is.character(js[["Jargon Words Extracted"]]) || length(js[["Jargon Words Extracted"]]) == 0)
+  })
+})
+
+
 # Functionality
 describe("detect.jargon behavior", {
   it("detects alphanumeric codes with letters+digits", {
