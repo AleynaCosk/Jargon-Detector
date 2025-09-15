@@ -1,5 +1,5 @@
-Package: R.Package
-Title: R Package Template
+Package: Jargon Detector
+Title: Jargon Detector Package
 Version: 0.0.1.0000
 Authors@R: 
     person(given = "Aleyna",
