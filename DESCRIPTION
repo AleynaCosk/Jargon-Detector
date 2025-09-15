@@ -10,11 +10,12 @@ Authors@R:
 Description: This repository can be used as a boilerplate when creating a new R package.
 License: file LICENSE
 Encoding: UTF-8
-LazyData: true
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
-Suggests: 
-    testthat (>= 3.0.0),
-    stringr
+Depends: R (>= 4.1.0)
+Imports:
+    stringr,
     jsonlite
+Suggests:
+    testthat (>= 3.0.0)
 Config/testthat/edition: 3
